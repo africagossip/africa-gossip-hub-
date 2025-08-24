@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africa Gossip Hub</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; color:#333; }
+  header { background:#ff0044; color:white; padding:20px; text-align:center; }
+  nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  section { padding:40px 20px; }
+  .card { background:white; border-radius:10px; padding:20px; margin:20px 0; box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+  input, textarea { width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ccc; }
+  button { background:#ff0044; color:white; border:none; padding:10px 20px; cursor:pointer; border-radius:5px; }
+  button:hover { background:#cc0033; }
+  .social-icons a { margin:0 10px; color:white; text-decoration:none; font-size:20px; }
+  footer { background:#333; color:white; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Africa Gossip Hub</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#live-feed">X Feed</a>
+    <a href="#posts">Gossip Posts</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home">
+  <h2>Welcome!</h2>
+  <p>Stay updated with the latest African celebrity gossip and viral stories.</p>
+</section>
+
+<section id="live-feed">
+  <h2>Live Tweets from @Africa_gossip1</h2>
+  <a class="twitter-timeline" href="https://x.com/Africa_gossip1?ref_src=twsrc%5Etfw" data-width="500" data-height="600">Tweets by Africa_gossip1</a>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</section>
+
+<section id="posts">
+  <h2>Latest Gossip Posts</h2>
+  <div id="posts-container"></div>
+
+  <h3>Add New Post</h3>
+  <input type="text" id="post-title" placeholder="Post Title">
+  <textarea id="post-content" placeholder="Write your post here..."></textarea>
+  <button onclick="addPost()">Add Post</button>
+</section>
+
+<section id="contact">
+  <h2>Contact & Newsletter</h2>
+  <form id="newsletter-form">
+    <input type="email" id="email" placeholder="Your Email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+  <div class="social-icons">
+    <a href="https://x.com/Africa_gossip1" target="_blank">X</a>
+    <a href="https://instagram.com/Africa_gossip1" target="_blank">Instagram</a>
+    <a href="https://tiktok.com/@Africa_gossip1" target="_blank">TikTok</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Africa Gossip Hub. All rights reserved.</p>
+</footer>
+
+<script>
+const postsContainer = document.getElementById('posts-container');
+let posts = [];
+
+function displayPosts() {
+  postsContainer.innerHTML = '';
+  posts.forEach(post => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<h3>${post.title}</h3><p>${post.content}</p>`;
+    postsContainer.appendChild(card);
+  });
+}
+
+function addPost() {
+  const title = document.getElementById('post-title').value.trim();
+  const content = document.getElementById('post-content').value.trim();
+  if (!title || !content) return alert("Please fill in both fields!");
+  posts.unshift({ title, content });
+  displayPosts();
+  document.getElementById('post-title').value = '';
+  document.getElementById('post-content').value = '';
+}
+
+document.getElementById('newsletter-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  if(!email) return alert("Enter your email!");
+  alert(`Subscribed successfully with ${email}`);
+  this.reset();
+});
+</script>
+
+</body>
+</html>
